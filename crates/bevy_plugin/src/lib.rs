@@ -108,6 +108,8 @@ mod project;
 mod utils;
 mod yarn_file_asset;
 pub use anyhow::{Error, Result};
+// bevy-main branch: give consumers the underlying crate (error types, Result aliases)
+pub use yarnspinner;
 
 pub mod default_impl {
     //! Default implementations for Yarn Spinner traits.
