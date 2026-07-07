@@ -10,10 +10,27 @@ members = [
     "crates/core",
     "crates/codegen",
     "crates/internal_shared",
-    "demo",
+    # demo excluded on bevy-main: bevy_sprite3d pins crates-io bevy 0.19
     "examples/bevy_yarnspinner",
     "examples/yarnspinner_without_bevy",
 ]
+
+# bevy-main branch: deps point at bevyengine/bevy@main; swap in the local solari fork.
+[patch."https://github.com/bevyengine/bevy"]
+bevy = { path = "/mnt/code/f/bevy" }
+bevy_platform = { path = "/mnt/code/f/bevy/crates/bevy_platform" }
+
+# same graph-wide swaps the zero workspace uses (solari fork needs these)
+[patch.crates-io]
+wgpu             = { path = "/mnt/code/f/wgpu/wgpu" }
+wgpu-core        = { path = "/mnt/code/f/wgpu/wgpu-core" }
+wgpu-hal         = { path = "/mnt/code/f/wgpu/wgpu-hal" }
+wgpu-types       = { path = "/mnt/code/f/wgpu/wgpu-types" }
+wgpu-naga-bridge = { path = "/mnt/code/f/wgpu/wgpu-naga-bridge" }
+naga             = { path = "/mnt/code/f/wgpu/naga" }
+naga_oil         = { git = "https://github.com/slyedoc/naga_oil.git", branch = "solari-ser" }
+ash              = { git = "https://github.com/ash-rs/ash.git", branch = "master" }
+gpu-allocator    = { git = "https://github.com/slyedoc/gpu-allocator.git", branch = "ash-push-rename" }
 
 # Source: https://github.com/bevyengine/bevy/blob/main/examples/README.md#1-tweak-your-cargotoml
 ## Make Wasm builds as small as possible
