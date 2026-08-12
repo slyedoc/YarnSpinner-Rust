@@ -292,9 +292,14 @@ impl Dialogue {
     }
 
     fn extend_variable_storage_from(&mut self, program: &Program) {
+        // Only fill values the storage doesn't already hold: with a storage
+        // shared across runners (one save, many conversations), writing every
+        // initial value unconditionally resets facts earlier dialogues set.
+        let existing = self.variable_storage().variables();
         let initial: HashMap<String, YarnValue> = program
             .initial_values
             .iter()
+            .filter(|(k, _)| !existing.contains_key(*k))
             .map(|(k, v)| (k.clone(), v.clone().into()))
             .collect();
 
